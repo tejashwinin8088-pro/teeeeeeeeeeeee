@@ -1,0 +1,291 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Health Camp Management System</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f0f5f7;
+  color: #243247;
+}
+header {
+  background: #087e8b;
+  color: white;
+  text-align: center;
+  padding: 25px;
+}
+nav {
+  background: #075b68;
+  padding: 15px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+nav a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 20px;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 15px;
+}
+.card, section {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  box-shadow: 0 2px 8px #0001;
+}
+h2, h3 {
+  color: #087e8b;
+}
+.number {
+  font-size: 30px;
+  font-weight: bold;
+}
+input, select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+button {
+  background: #087e8b;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover {
+  background: #075b68;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+td, th {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+th {
+  background: #e0f2f1;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #075b68;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🏥 Health Camp Management System</h1>
+<p>Healthcare for Everyone, Everywhere</p>
+</header>
+
+<nav>
+<a href="#dashboard">Dashboard</a>
+<a href="#registration">Patient Registration</a>
+<a href="#camps">Health Camps</a>
+<a href="#services">Services</a>
+<a href="#volunteers">Volunteers</a>
+</nav>
+
+<div class="container">
+
+<section id="dashboard">
+<h2>Dashboard</h2>
+
+<div class="cards">
+<div class="card">
+<h3>Total Patients</h3>
+<div class="number" id="total">0</div>
+</div>
+
+<div class="card">
+<h3>Health Camps</h3>
+<div class="number">4</div>
+</div>
+
+<div class="card">
+<h3>Medical Services</h3>
+<div class="number">5</div>
+</div>
+
+<div class="card">
+<h3>Volunteers</h3>
+<div class="number">12</div>
+</div>
+</div>
+</section>
+
+<section id="registration">
+<h2>Patient Registration</h2>
+
+<form id="patientForm">
+
+<label>Patient Name</label>
+<input type="text" id="name" placeholder="Enter name" required>
+
+<label>Age</label>
+<input type="number" id="age" min="1" max="120" placeholder="Enter age" required>
+
+<label>Gender</label>
+<select id="gender">
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<label>Address</label>
+<input type="text" id="address" placeholder="Enter address" required>
+
+<label>Medical Service</label>
+<select id="service">
+<option>General Checkup</option>
+<option>Eye Checkup</option>
+<option>Dental Checkup</option>
+<option>Blood Pressure Check</option>
+<option>Diabetes Screening</option>
+</select>
+
+<button type="submit">Register Patient</button>
+
+</form>
+</section>
+
+<section>
+<h2>Patient Records</h2>
+
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Name</th>
+<th>Age</th>
+<th>Gender</th>
+<th>Service</th>
+</tr>
+</thead>
+
+<tbody id="patientList"></tbody>
+</table>
+</div>
+</section>
+
+<section id="camps">
+<h2>Upcoming Health Camps</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>General Health Camp</h3>
+<p>Free general health checkup.</p>
+<p>Location: Community Hall</p>
+</div>
+
+<div class="card">
+<h3>Eye Care Camp</h3>
+<p>Eye examination and consultation.</p>
+<p>Location: School Auditorium</p>
+</div>
+
+<div class="card">
+<h3>Dental Camp</h3>
+<p>Dental examination.</p>
+<p>Location: Health Centre</p>
+</div>
+
+<div class="card">
+<h3>Diabetes Awareness Camp</h3>
+<p>Health screening and education.</p>
+<p>Location: Community Centre</p>
+</div>
+
+</div>
+</section>
+
+<section id="services">
+<h2>Medical Services</h2>
+<ul>
+<li>General Health Checkup</li>
+<li>Eye Examination</li>
+<li>Dental Examination</li>
+<li>Blood Pressure Screening</li>
+<li>Diabetes Screening</li>
+</ul>
+</section>
+
+<section id="volunteers">
+<h2>Volunteer Management</h2>
+<p>Total Volunteers: 12</p>
+<p>Doctors, Nurses, Medical Assistants and Student Volunteers.</p>
+</section>
+
+</div>
+
+<footer>
+<p>Health Camp Management System</p>
+<p>Academic Project</p>
+</footer>
+
+<script>
+let count = 0;
+
+document.getElementById("patientForm")
+.addEventListener("submit", function(e) {
+
+e.preventDefault();
+
+let name = document.getElementById("name").value;
+let age = document.getElementById("age").value;
+let gender = document.getElementById("gender").value;
+let service = document.getElementById("service").value;
+
+let row = document.createElement("tr");
+
+[name, age, gender, service].forEach(function(value) {
+let cell = document.createElement("td");
+cell.textContent = value;
+row.appendChild(cell);
+});
+
+document.getElementById("patientList").appendChild(row);
+
+count++;
+
+document.getElementById("total").textContent = count;
+
+this.reset();
+
+alert("Patient registered successfully!");
+});
+</script>
+
+</body>
+</html>
